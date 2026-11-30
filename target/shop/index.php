@@ -95,6 +95,10 @@ if (isset($_SESSION['csrf_lab08_solved_at']) && time() - (int) $_SESSION['csrf_l
     $_SESSION['csrf_lab08_email'] = 'customer@kansogoods.test';
     unset($_SESSION['csrf_lab08_solved_at']);
 }
+if (isset($_SESSION['clickjack_lab10_solved_at']) &&
+    time() - (int) $_SESSION['clickjack_lab10_solved_at'] >= 30) {
+    unset($_SESSION['clickjack_lab10_solved_at']);
+}
 
 $page = $_GET['page'] ?? 'home';
 $allowedPages = ['home', 'products', 'category', 'product', 'cart', 'checkout', 'account', 'login', 'register', 'order', 'labs', 'info', 'lab01'];
@@ -123,6 +127,33 @@ if ($page === 'account' && empty($_SESSION['shop_customer_id'])) {
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && !(($_GET['checkStock'] ?? '') === '1' && isset($_POST['stockApi']))) {
     require_valid_csrf();
     $action = $_POST['action'] ?? '';
+
+    if ($action === 'delete-account') {
+        $customerId = filter_var($_SESSION['shop_customer_id'] ?? null, FILTER_VALIDATE_INT);
+        if ($customerId === false || $customerId === null || $customerId < 1) {
+            shop_flash('error', 'Sign in to manage your account.');
+            header('Location: ' . shop_url('login'));
+            exit;
+        }
+
+        $customerCheck = $pdo->prepare('SELECT id FROM shop_customers WHERE id = :id LIMIT 1');
+        $customerCheck->execute(['id' => $customerId]);
+        if ($customerCheck->fetchColumn() === false) {
+            unset($_SESSION['shop_customer_id'], $_SESSION['shop_customer_email'], $_SESSION['shop_after_login']);
+            session_regenerate_id(true);
+            shop_flash('error', 'Your shop account is no longer available. Please sign in again.');
+            header('Location: ' . shop_url('login'));
+            exit;
+        }
+
+        shop_flash('success', 'Account deletion is simulated in this training shop. No account was removed.');
+        $fetchDestination = $_SERVER['HTTP_SEC_FETCH_DEST'] ?? '';
+        if ($fetchDestination === 'iframe' || $fetchDestination === 'frame') {
+            $_SESSION['clickjack_lab10_solved_at'] = time();
+        }
+        header('Location: ' . shop_url('account'));
+        exit;
+    }
 
     if ($action === 'customer-register' || $action === 'customer-login') {
         $email = strtolower(trim((string) ($_POST['email'] ?? '')));

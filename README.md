@@ -41,3 +41,8 @@ Apply `database/migrations/014_register_csrf_lab08.sql` and `015_shop_customer_a
 ## SSRF Lab 09
 
 Apply `database/migrations/016_register_ssrf_lab09.sql` after the existing migrations. Lab 09 uses the product page's Check stock request and the `stockApi` parameter. Its internal admin service is simulated within the shop; it does not make arbitrary network requests. Use Burp Repeater to change `stockApi` and observe the blacklist behavior. The lab's target-user deletion is simulated and returns `flag{kr9BOrumo2ff}`.
+
+
+## Clickjacking Lab 10
+
+Apply `database/migrations/022_register_clickjacking_lab10.sql` after the existing migrations. Sign in with a shop customer account and open the account page to access the Lab 10 training action. The action simulates account closure and does not delete the customer account. The local demonstration page is `attacker-clickjack/index.html`; serve it from `http://localhost:8081` with `php -S localhost:8081` from the `attacker-clickjack` directory. Add `?debug=1` to show the framed page at 50% opacity while checking alignment.

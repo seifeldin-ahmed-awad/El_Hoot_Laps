@@ -21,7 +21,7 @@
           : (string) $lab['description'];
       $shopPage = match ($labId) {
           1 => 'lab01',
-          8 => 'account',
+          8, 10 => 'account',
           default => 'products',
       };
       ?>

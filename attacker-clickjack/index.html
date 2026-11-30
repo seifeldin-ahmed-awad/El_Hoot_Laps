@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Today's Member Offer</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { min-height: 100%; margin: 0; }
+    body { font: 16px/1.5 Arial, sans-serif; color: #242424; background: #f5f3ef; }
+    .stage { position: relative; width: 100vw; height: 100vh; min-height: 560px; overflow: hidden; }
+    .offer-card { position: absolute; top: 140px; left: 30px; width: min(520px, calc(100vw - 60px)); min-height: 360px; padding: 32px; border: 1px solid #ddd; border-radius: 12px; background: #fff; }
+    .offer-card h1 { margin: 0 0 14px; font-size: 30px; line-height: 1.15; }
+    .offer-card p { margin: 0 0 12px; }
+    .offer-note { color: #777; font-size: 13px; }
+    .decoy { position: absolute; top: 301.203px; left: calc(50vw - 325.5px); z-index: 1; width: 110.06px; height: 42px; border: 0; border-radius: 3px; background: #8d5b3e; color: #fff; cursor: pointer; font-size: 12px; }
+    .target-frame { position: absolute; top: -400px; left: 0; z-index: 2; width: 100vw; height: 1200px; border: 0; opacity: 0.0001; }
+    .debug-mode .target-frame { opacity: 0.5; }
+  </style>
+</head>
+<body>
+  <main class="stage">
+    <section class="offer-card" aria-labelledby="offer-title">
+      <p class="offer-note">KANSO GOODS MEMBER EXCLUSIVE</p>
+      <h1 id="offer-title">A little something for your next order</h1>
+      <p>Enjoy a special thank-you offer selected just for you.</p>
+      <p>Click below to reveal today's member offer.</p>
+      <button class="decoy" type="button">Click me</button>
+      <p class="offer-note">Offer available for a limited time.</p>
+    </section>
+    <iframe
+      class="target-frame"
+      title="Kanso Goods account offer"
+      src="http://localhost/BreachLab/target/shop/index.php?page=account"
+    ></iframe>
+  </main>
+  <script>
+    // This page is a local attacker-site simulation for BreachLab Lab 10.
+    // Use ?debug=1 to check the alignment against the framed account page.
+    // Keep both origins on localhost so the shop's SameSite=Lax cookie is sent.
+    if (new URLSearchParams(window.location.search).get('debug') === '1') {
+      document.body.classList.add('debug-mode');
+    }
+  </script>
+</body>
+</html>

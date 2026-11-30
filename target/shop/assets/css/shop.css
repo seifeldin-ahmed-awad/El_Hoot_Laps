@@ -552,6 +552,7 @@ h1, h2, h3 { font-weight: 400; }
 .account-submit { width: max-content; margin-top: 3px; }
 .account-switch { margin-top: 25px; padding-top: 18px; border-top: 1px solid var(--soft-border); color: var(--muted); font-size: 12px; }
 .account-logout-form { width: max-content; }
-.account-logout-form button, .account-email-panel button { min-height: 42px; padding: 8px 14px; border: 1px solid var(--espresso); background: var(--espresso); color: var(--alabaster); cursor: pointer; font-size: 12px; }
-.account-email-panel { max-width: 620px; margin: 28px 0; padding: 22px; border: 1px solid var(--border); background: #f7f4ef; }
-.account-email-panel .account-email-form { margin-top: 16px; }
+.account-logout-form button, .account-email-panel button, .account-close-panel button { min-height: 42px; padding: 8px 14px; border: 1px solid var(--espresso); background: var(--espresso); color: var(--alabaster); cursor: pointer; font-size: 12px; }
+.account-email-panel, .account-close-panel { max-width: 620px; margin: 28px 0; padding: 22px; border: 1px solid var(--border); background: #f7f4ef; }
+.account-email-panel .account-email-form, .account-close-panel .account-close-form { margin-top: 16px; }
+.account-close-form { display: grid; justify-items: start; }

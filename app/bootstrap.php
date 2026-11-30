@@ -21,10 +21,17 @@ if (session_status() !== PHP_SESSION_ACTIVE) {
 
 header('X-Content-Type-Options: nosniff');
 header('Referrer-Policy: strict-origin-when-cross-origin');
-header('X-Frame-Options: DENY');
 $isShopTarget = str_contains((string) ($_SERVER['SCRIPT_NAME'] ?? ''), '/target/shop/index.php');
+$isClickjackingLabAccount = $isShopTarget &&
+    in_array($_SERVER['REQUEST_METHOD'] ?? '', ['GET', 'POST'], true) &&
+    ($_GET['page'] ?? null) === 'account';
+// Intentional Lab 10 vulnerability: the account route can be framed.
+if (!$isClickjackingLabAccount) {
+    header('X-Frame-Options: DENY');
+}
 $scriptPolicy = $isShopTarget ? "script-src 'self' 'unsafe-inline'" : "script-src 'self'";
-header("Content-Security-Policy: default-src 'self'; style-src 'self'; {$scriptPolicy}; form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'");
+$frameAncestorsPolicy = $isClickjackingLabAccount ? '' : "frame-ancestors 'none'; ";
+header("Content-Security-Policy: default-src 'self'; style-src 'self'; {$scriptPolicy}; form-action 'self'; {$frameAncestorsPolicy}base-uri 'self'; object-src 'none'");
 
 require_once __DIR__ . '/database.php';
 require_once __DIR__ . '/security.php';
